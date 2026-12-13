@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field
 from typing import Literal
+
+from pydantic import BaseModel, Field
 
 
 class CustomerData(BaseModel):
@@ -18,7 +19,7 @@ class CustomerData(BaseModel):
                 "total_charges": 256.50,
                 "contract": "Month-to-month",
                 "internet_service": "Fiber optic",
-                "payment_method": "Electronic check"
+                "payment_method": "Electronic check",
             }
         }
     }

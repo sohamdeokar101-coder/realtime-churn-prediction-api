@@ -1,5 +1,8 @@
 # 📈 End-to-End Real-Time Churn Prediction API
 
+[![CI](https://github.com/sohamdeokar101-coder/realtime-churn-prediction-api/actions/workflows/ci.yml/badge.svg)](https://github.com/sohamdeokar101-coder/realtime-churn-prediction-api/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+
 An end-to-end Machine Learning system that trains an XGBoost classifier on Kaggle Telco Customer Churn data, packages preprocessing and model artifacts into a Scikit-learn Pipeline, and serves low-latency real-time inference via FastAPI.
 
 ---
@@ -65,3 +68,20 @@ JSON
   "churn_probability": 0.826,
   "risk_level": "High"
 }
+
+---
+
+## 🧪 Development
+
+```bash
+pip install ruff pytest
+ruff check .      # lint
+ruff format .     # auto-format
+pytest            # run the test suite
+```
+
+Every push and pull request runs the same checks in GitHub Actions (`.github/workflows/ci.yml`).
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).

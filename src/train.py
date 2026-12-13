@@ -1,19 +1,20 @@
 import os
+
 import joblib
 import pandas as pd
-from xgboost import XGBClassifier
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
 from sklearn.metrics import classification_report, roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from xgboost import XGBClassifier
 
 DATA_URL = "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
 
 
 def load_and_preprocess_telco_data() -> pd.DataFrame:
     """Downloads Telco Customer Churn dataset and cleans numeric columns."""
-    print(f"📥 Fetching Kaggle Telco Churn dataset from URL...")
+    print("📥 Fetching Kaggle Telco Churn dataset from URL...")
     df = pd.read_csv(DATA_URL)
 
     # Clean total charges (handle whitespace strings)
@@ -36,7 +37,17 @@ def load_and_preprocess_telco_data() -> pd.DataFrame:
         }
     )
 
-    return df[["tenure", "monthly_charges", "total_charges", "contract", "internet_service", "payment_method", "churn"]]
+    return df[
+        [
+            "tenure",
+            "monthly_charges",
+            "total_charges",
+            "contract",
+            "internet_service",
+            "payment_method",
+            "churn",
+        ]
+    ]
 
 
 def train_and_save_model():
@@ -59,11 +70,16 @@ def train_and_save_model():
     model_pipeline = Pipeline(
         steps=[
             ("preprocessor", preprocessor),
-            ("classifier", XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.1, random_state=42)),
+            (
+                "classifier",
+                XGBClassifier(n_estimators=100, max_depth=4, learning_rate=0.1, random_state=42),
+            ),
         ]
     )
 
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
 
     print("⚡ Training XGBoost model...")
     model_pipeline.fit(X_train, y_train)

@@ -1,9 +1,11 @@
 import os
+from contextlib import asynccontextmanager
+
 import joblib
 import pandas as pd
-from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
-from src.schemas import CustomerData, ChurnPredictionResponse
+
+from src.schemas import ChurnPredictionResponse, CustomerData
 
 MODEL_PATH = "models/churn_pipeline.joblib"
 pipeline = None
@@ -14,7 +16,9 @@ async def lifespan(app: FastAPI):
     """Lifespan event handler to load model pipeline on startup."""
     global pipeline
     if not os.path.exists(MODEL_PATH):
-        raise RuntimeError(f"Model artifact not found at {MODEL_PATH}. Run 'python -m src.train' first.")
+        raise RuntimeError(
+            f"Model artifact not found at {MODEL_PATH}. Run 'python -m src.train' first."
+        )
     pipeline = joblib.load(MODEL_PATH)
     yield
 
@@ -66,4 +70,4 @@ def predict_churn(customer: CustomerData):
             risk_level=risk,
         )
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Inference error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Inference error: {e!s}") from e
